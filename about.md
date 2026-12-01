@@ -4,7 +4,7 @@ title: About
 permalink: /about/
 ---
 
-<amp-img width="600" height="300" layout="responsive" src="/assets/images/fontForest1.jpg"></amp-img>
+<img width="600" height="300" src="/assets/images/fontForest1.jpg" alt="" loading="lazy">
  
 Thanks for stopping by and a warm welcome to this journal.
 

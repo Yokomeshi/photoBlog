@@ -18,7 +18,7 @@ $blue-color:	#3862e0;
     }
 }
 
-amp-img {
+img {
   background-color: grey;
 }
 
@@ -312,9 +312,11 @@ body {
       color: #333333;
       text-decoration: none;
     }
-    amp-img, amp-youtube {
+    img {
       margin-top: 30px;
       display: block;
+      width: 100%;
+      height: auto;
     }      
     figure {
       margin: 0;
