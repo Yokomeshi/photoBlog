@@ -5,7 +5,7 @@ description: >
   A collection of essays about culture and faraway places
 logo: "/assets/images/logo.jpg"
 baseurl:
-url: "https://yokomeshi.github.io"
+url: "https://yugen.today"
 paginate:	3
 
 name: 'Yūgen Today'
@@ -27,6 +27,8 @@ markdown: kramdown
 kramdown:
   parse_block_html: true
 
-gems:
+plugins:
   - jekyll-paginate
   - jemoji
+
+exclude: ["CNAME", "Gemfile", "Gemfile.lock", "LICENSE", "README.md"]
