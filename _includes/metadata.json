@@ -3,17 +3,17 @@
   "@context": "http://schema.org",
   "@type": "NewsArticle",
   "mainEntityOfPage": "{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}",
-  "headline": "{% if page.title %}{{ page.title | escape }}{% else %}{{ site.title | escape }}{% endif %}",
+  "headline": {% if page.title %}{{ page.title | jsonify | replace: "</", "<\/" }}{% else %}{{ site.title | jsonify | replace: "</", "<\/" }}{% endif %},
   "datePublished": "{% if page.date %}{{ page.date | date_to_xmlschema }}{% else %}{{ site.time | date_to_xmlschema }}{% endif %}",
   "dateModified": "{% if page.date %}{{ page.date | date_to_xmlschema }}{% else %}{{ site.time | date_to_xmlschema }}{% endif %}",
-  "description": "{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}",
+  "description": {% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 | jsonify | replace: "</", "<\/" }}{% else %}{{ site.description | jsonify | replace: "</", "<\/" }}{% endif %},
   "author": {
     "@type": "Person",
-    "name": "{{ site.name }}"
+    "name": {{ site.name | jsonify | replace: "</", "<\/" }}
   },
   "publisher": {
     "@type": "Organization",
-    "name": "{{ site.title }}",
+    "name": {{ site.title | jsonify | replace: "</", "<\/" }},
     "logo": {
       "@type": "ImageObject",
       "url": "{{ site.logo | prepend: site.baseurl | prepend: site.url }}",
